@@ -213,6 +213,119 @@ void testNullEmail() {
 
 
 
+@Test
+void testEnrollInCourse() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Course course = new Course("CS101", "Java", 3);
+
+    student.enrollInCourse(course);
+
+    assertEquals(1, student.getEnrolledCourses().size());
+    assertTrue(student.getEnrolledCourses().contains(course));
+}
+
+@Test
+void testDuplicateEnrollment() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Course c1 = new Course("CS101", "Java", 3);
+    Course c2 = new Course("CS101", "Java", 3);
+
+    student.enrollInCourse(c1);
+    student.enrollInCourse(c2);
+
+    assertEquals(1, student.getEnrolledCourses().size());
+}
+
+@Test
+void testDropCourse() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Course course = new Course("CS101", "Java", 3);
+
+    student.enrollInCourse(course);
+    student.dropCourse("CS101");
+
+    assertTrue(student.getEnrolledCourses().isEmpty());
+}
+
+@Test
+void testDropNonExistentCourse() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    student.enrollInCourse(
+        new Course("CS101", "Java", 3)
+    );
+
+    student.dropCourse("CS999");
+
+    assertEquals(1, student.getEnrolledCourses().size());
+}
+
+@Test
+void testTotalCredits() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    student.enrollInCourse(new Course("CS101", "Java", 3));
+    student.enrollInCourse(new Course("CS102", "Database", 4));
+    student.enrollInCourse(new Course("CS103", "Networks", 3));
+
+    assertEquals(10, student.getTotalCredits());
+
+    student.dropCourse("CS102");
+
+    assertEquals(6, student.getTotalCredits());
+}
+
+@Test
+void testEmptyEnrollment() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    assertTrue(student.getEnrolledCourses().isEmpty());
+    assertEquals(0, student.getTotalCredits());
+}
+
+@Test
+void testEnrollNullCourse() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> student.enrollInCourse(null)
+    );
+}
+
+@Test
+void testDefensiveCopy() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    student.enrollInCourse(
+        new Course("CS101", "Java", 3)
+    );
+
+    student.getEnrolledCourses().clear();
+
+    assertEquals(1, student.getEnrolledCourses().size());
+}
+
+
     }
 
 

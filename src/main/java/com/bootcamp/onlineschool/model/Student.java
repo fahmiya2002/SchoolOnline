@@ -1,6 +1,8 @@
 package com.bootcamp.onlineschool.model;
 
 import java.util.Objects;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Student class demonstrating:
@@ -15,6 +17,7 @@ public class Student {
     private String email;
     private double gpa;
     private int age ;
+    private final List<Course> enrolledCourses = new ArrayList<>();
     
     // Constructor with required fields
     public Student(String studentId, String name, String email, int age) {
@@ -105,4 +108,38 @@ public class Student {
     public int hashCode() {
         return Objects.hash(studentId);
     }
+
+    public void enrollInCourse(Course course) {
+    if (course == null) {
+        throw new IllegalArgumentException("Course cannot be null");
+    }
+
+    if (!enrolledCourses.contains(course)) {
+        enrolledCourses.add(course);
+    }
+}
+
+public void dropCourse(String courseId) {
+    enrolledCourses.removeIf(
+        course -> java.util.Objects.equals(
+            course.getCourseId(), courseId
+        )
+    );
+}
+
+public List<Course> getEnrolledCourses() {
+    return new ArrayList<>(enrolledCourses);
+}
+
+
+public int getTotalCredits() {
+    int total = 0;
+
+    for (Course course : enrolledCourses) {
+        total += course.getCredits();
+    }
+
+    return total;
+}
+
 }
