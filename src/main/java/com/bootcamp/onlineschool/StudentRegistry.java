@@ -57,6 +57,22 @@ public class StudentRegistry {
     /**
      * Find students by name (partial match)
      */
+
+
+ 
+public Student findStudentByEmail(String email) {
+    if (email == null || email.isEmpty()) {
+        return null;
+    }
+
+    for (Student student : students) {
+        if (email.equalsIgnoreCase(student.getEmail())) {
+            return student;
+        }
+    }
+
+    return null;
+}
     public List<Student> findStudentsByName(String name) {
         return students.stream()
                 .filter(s -> s.getName().toLowerCase().contains(name.toLowerCase()))
