@@ -84,9 +84,9 @@ public class Student {
     
     // Validate email format
     public boolean isValidEmail() {
-        return email != null && email.contains("@") && email.contains(".");
+    return email != null &&
+           email.matches("[^@\\s]+@school\\.edu");
     }
-    
     @Override
     public String toString() {
         return String.format("Student{id='%s', name='%s', email='%s', gpa=%.2f, age=%d}", 

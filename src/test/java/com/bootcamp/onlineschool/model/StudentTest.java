@@ -170,6 +170,48 @@ void testToStringContainsAge() {
     assertTrue(student.toString().contains("age=21"));
 }
 
+@Test
+void testValidSchoolEmail() {
+    student.setEmail("john@school.edu");
+    assertTrue(student.isValidEmail());
+
+    student.setEmail("john.doe@school.edu");
+    assertTrue(student.isValidEmail());
+}
+
+@Test
+void testInvalidEmailDomain() {
+    student.setEmail("john@gmail.com");
+    assertFalse(student.isValidEmail());
+
+    student.setEmail("john@school.com");
+    assertFalse(student.isValidEmail());
+}
+
+
+@Test
+void testMalformedEmail() {
+    String[] invalidEmails = {
+        "@school.edu",
+        "john@@school.edu",
+        "john doe@school.edu",
+        "invalid-email",
+        ""
+    };
+
+    for (String email : invalidEmails) {
+        student.setEmail(email);
+        assertFalse(student.isValidEmail());
+    }
+}
+
+@Test
+void testNullEmail() {
+    student.setEmail(null);
+    assertFalse(student.isValidEmail());
+}
+
+
 
     }
 
