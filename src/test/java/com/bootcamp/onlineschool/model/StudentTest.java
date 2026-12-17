@@ -6,6 +6,8 @@ import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.beans.Transient;
+
 /**
  * JUnit tests for Student class
  * Demonstrates:
@@ -21,7 +23,7 @@ public class StudentTest {
     
     @BeforeEach
     public void setUp() {
-        student = new Student("STU001", "John Doe", "john@school.edu");
+        student = new Student("STU001", "John Doe", "john@school.edu",21);
     }
     
     @Test
@@ -39,7 +41,7 @@ public class StudentTest {
     public void testEmailValidation() {
         assertTrue(student.isValidEmail());
         
-        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email");
+        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email",20);
         assertFalse(invalidStudent.isValidEmail());
     }
     
@@ -88,11 +90,90 @@ public class StudentTest {
     @Test
     @DisplayName("Should compare students by ID")
     public void testEqualsAndHashCode() {
-        Student student2 = new Student("STU001", "Different Name", "different@school.edu");
-        Student student3 = new Student("STU002", "John Doe", "john@school.edu");
+        Student student2 = new Student("STU001", "Different Name", "different@school.edu",22);
+        Student student3 = new Student("STU002", "John Doe", "john@school.edu",21);
         
         assertEquals(student, student2);
         assertNotEquals(student, student3);
         assertEquals(student.hashCode(), student2.hashCode());
     }
+
+    @Test
+    void testValidAges(){
+        int[] validAges ={16 ,50,100};
+        for (int age :validAges){
+            Student s = new Student (
+                 "STU100", "Test Student",
+            "test@school.edu", age 
+            );
+            assertEquals(age, s.getAge());
+        }
+    }
+
+        @Test 
+        void testInvalidAges(){
+            int[] invalidAges = {15,101,-15};
+            for(int age : invalidAges){
+             assertThrows(
+                IllegalArgumentException.class,
+                ()-> new Student(
+                      "STU100", "Test Student",
+                "test@school.edu", age
+                )
+             );
+        }
+        }
+
+        @Test 
+        void testSetValidAge(){
+            student.setAge(25);
+            assertEquals(25 , student.getAge());
+
+        }
+
+     @Test 
+     void testSetInvalidAge(){
+        int oldAge = student.getAge();
+
+        assertThrows(
+            IllegalArgumentException.class,
+            ()-> student.setAge(15)
+
+        );
+        assertEquals( oldAge,student.getAge());
+     }
+
+
+     @Test
+     void testConstructorWithGpaAndAge() {
+     Student s = new Student(
+        "STU100", "Test Student",
+        "test@school.edu", 3.5, 22
+    );
+
+    assertEquals(22, s.getAge());
+    assertEquals(3.5, s.getGpa(), 0.001);
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new Student(
+            "STU100", "Test Student",
+            "test@school.edu", 3.5, 101
+        )
+    );
 }
+
+     @Test
+void testToStringContainsAge() {
+    student.setAge(21);
+
+    assertTrue(student.toString().contains("age=21"));
+}
+
+
+    }
+
+
+
+
+
