@@ -1,5 +1,5 @@
 package com.bootcamp.onlineschool.model;
-
+import java.util.Map;
 import java.util.Objects;
 import java.util.List;
 import java.util.ArrayList;
@@ -140,6 +140,70 @@ public int getTotalCredits() {
     }
 
     return total;
+}
+
+
+/**
+ * Calculates and updates the weighted GPA based on course grades.
+ *
+ * @param grades map of courses and their letter grades
+ * @return the calculated GPA
+ */
+
+public double calculateGpa(Map<Course, String> grades) {
+
+    if (grades == null || grades.isEmpty()) {
+        this.gpa = 0.0;
+        return this.gpa;
+    }
+
+    double totalPoints = 0.0;
+    int totalCredits = 0;
+
+    for (Map.Entry<Course, String> entry : grades.entrySet()) {
+
+        Course course = entry.getKey();
+        String grade = entry.getValue();
+
+        if (course == null || grade == null) {
+            continue;
+        }
+
+        double gradePoints;
+
+        switch (grade) {
+            case "A":
+                gradePoints = 4.0;
+                break;
+            case "B":
+                gradePoints = 3.0;
+                break;
+            case "C":
+                gradePoints = 2.0;
+                break;
+            case "D":
+                gradePoints = 1.0;
+                break;
+            case "F":
+                gradePoints = 0.0;
+                break;
+            default:
+                continue;
+        }
+
+        if (course.getCredits() <= 0) {
+            continue;
+        }
+
+        totalPoints += gradePoints * course.getCredits();
+        totalCredits += course.getCredits();
+    }
+
+    this.gpa = totalCredits == 0
+        ? 0.0
+        : totalPoints / totalCredits;
+
+    return this.gpa;
 }
 
 }

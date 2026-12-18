@@ -1,5 +1,6 @@
 package com.bootcamp.onlineschool.model;
-
+import java.util.Map;
+import java.util.HashMap;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -323,6 +324,113 @@ void testDefensiveCopy() {
     student.getEnrolledCourses().clear();
 
     assertEquals(1, student.getEnrolledCourses().size());
+}
+
+
+@Test
+void testPerfectGpa() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    grades.put(new Course("CS101", "Java", 3), "A");
+    grades.put(new Course("CS102", "Database", 4), "A");
+
+    assertEquals(4.0, student.calculateGpa(grades), 0.001);
+}
+
+@Test
+void testMixedGrades() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    grades.put(new Course("CS101", "Java", 3), "A");
+    grades.put(new Course("CS102", "Database", 4), "B");
+    grades.put(new Course("CS103", "Networks", 3), "C");
+
+    assertEquals(3.0, student.calculateGpa(grades), 0.001);
+}
+
+@Test
+void testDifferentCredits() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    grades.put(new Course("CS101", "Java", 2), "A");
+    grades.put(new Course("CS102", "Database", 6), "B");
+
+    assertEquals(3.25, student.calculateGpa(grades), 0.001);
+}
+
+@Test
+void testInvalidGrade() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    grades.put(new Course("CS101", "Java", 3), "A");
+    grades.put(new Course("CS102", "Database", 4), "X");
+
+    assertEquals(4.0, student.calculateGpa(grades), 0.001);
+}
+
+@Test
+void testEmptyGrades() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    assertEquals(0.0, student.calculateGpa(grades), 0.001);
+}
+
+@Test
+void testFailedCourse() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    grades.put(new Course("CS101", "Java", 3), "A");
+    grades.put(new Course("CS102", "Database", 3), "F");
+
+    assertEquals(2.0, student.calculateGpa(grades), 0.001);
+}
+
+@Test
+void testGpaAutomaticallyUpdated() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    Map<Course, String> grades = new HashMap<>();
+
+    grades.put(new Course("CS101", "Java", 3), "B");
+
+    student.calculateGpa(grades);
+
+    assertEquals(3.0, student.getGpa(), 0.001);
+}
+
+@Test
+void testNullGrades() {
+    Student student = new Student(
+        "S001", "Alice", "alice@school.edu", 21
+    );
+
+    assertEquals(0.0, student.calculateGpa(null), 0.001);
 }
 
 
